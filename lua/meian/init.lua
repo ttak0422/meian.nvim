@@ -138,6 +138,8 @@ function M.setup(opts)
     else
       vim.api.nvim_create_autocmd("VimEnter", {
         once = true,
+        -- Let ColorScheme restore custom highlights when 'background' reloads the theme.
+        nested = true,
         callback = function()
           M.apply(detect_appearance())
         end,
